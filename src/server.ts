@@ -16,6 +16,7 @@ async function main(): Promise<void> {
   const log = createLogger(config.logLevel, config.nodeEnv === 'development' && process.stdout.isTTY);
   const app = createApp(await buildDependencies(config, log));
 
+  // Listening on this port
   const server = app.listen(config.port, () => {
     log.info({ port: config.port, mode: config.dataMode, env: config.nodeEnv }, 'api-versewood listening');
   });
