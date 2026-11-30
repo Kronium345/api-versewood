@@ -11,6 +11,7 @@ import type { ScriptureProvider } from '../src/modules/scripture/provider.js';
 import { ScriptureService } from '../src/modules/scripture/service.js';
 import { MemoryStoryRepository, type PublishedStoryRow } from '../src/modules/stories/repository.js';
 import { StoryService } from '../src/modules/stories/service.js';
+import type { AccountService } from '../src/modules/accounts/service.js';
 
 export const ORIGIN = 'http://localhost:3000';
 export const CONTENT_ROOT = path.resolve('content/stories');
@@ -41,6 +42,8 @@ export interface TestAppOptions {
   now?: () => Date;
   globalRateLimit?: number;
   readiness?: () => Promise<void>;
+  /** Optional parent accounts; omitted = fixtures-mode behaviour (503). */
+  accounts?: AccountService;
 }
 
 export async function buildTestApp(opts: TestAppOptions = {}) {
@@ -66,6 +69,7 @@ export async function buildTestApp(opts: TestAppOptions = {}) {
     scripture,
     readiness: opts.readiness ?? (() => Promise.resolve()),
     globalRateLimit: opts.globalRateLimit,
+    accounts: opts.accounts,
   });
   return { app, repo, scripture, provider, cache, config };
 }

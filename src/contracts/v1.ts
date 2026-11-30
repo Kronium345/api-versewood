@@ -339,6 +339,9 @@ export const errorCodes = [
   'SERVICE_UNAVAILABLE',
   'PAYLOAD_TOO_LARGE',
   'INTERNAL_ERROR',
+  'UNAUTHENTICATED',
+  'ACCOUNT_LIMIT',
+  'ACCOUNTS_UNAVAILABLE',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 
@@ -364,5 +367,35 @@ export const listStoriesQuery = z.strictObject({
 export const translationQuery = z.strictObject({
   translation: translationCode.optional(),
 });
+
+// ---------------------------------------------------------------------------
+// Optional parent accounts (app plan 03). Every route needs
+// "Authorization: Bearer <Supabase access token>"; the user id comes only from the token.
+// ---------------------------------------------------------------------------
+
+export const accountProgressSchema = z.strictObject({
+  storyId: storySlug,
+  contentVersion: z.number().int().positive(),
+  sceneId: localId,
+  completed: z.boolean(),
+  updatedAt: z.iso.datetime(),
+});
+
+export const accountBookmarkSchema = z.strictObject({
+  storyId: storySlug,
+  createdAt: z.iso.datetime(),
+});
+
+export const accountLibrarySchema = z.strictObject({
+  progress: z.array(accountProgressSchema),
+  bookmarks: z.array(accountBookmarkSchema),
+});
+
+/** PUT /v1/me/progress/:storyId body. */
+export const progressBody = accountProgressSchema.omit({ storyId: true });
+
+export type AccountProgress = z.infer<typeof accountProgressSchema>;
+export type AccountBookmark = z.infer<typeof accountBookmarkSchema>;
+export type AccountLibrary = z.infer<typeof accountLibrarySchema>;
 
 export { USFM_BOOKS };

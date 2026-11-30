@@ -5,7 +5,8 @@ import type { Logger } from './lib/logger.js';
 import { accessLog, corsAllowlist, errorHandler, limiter, notFoundHandler, requestId } from './middleware/core.js';
 import type { ScriptureService } from './modules/scripture/service.js';
 import type { StoryService } from './modules/stories/service.js';
-import { healthRouter, scriptureRouter, storiesRouter } from './routes/index.js';
+import type { AccountService } from './modules/accounts/service.js';
+import { accountRouter, healthRouter, meRouter, scriptureRouter, storiesRouter } from './routes/index.js';
 
 export interface FixtureAsset {
   mime: string;
@@ -17,6 +18,8 @@ export interface AppDependencies {
   log: Logger;
   stories: StoryService;
   scripture: ScriptureService;
+  /** Optional parent accounts; undefined in fixtures mode (routes answer 503). */
+  accounts?: AccountService;
   readiness: () => Promise<void>;
   /** Fixtures mode only: object path -> bytes, served under /fixtures/assets. */
   fixtureAssets?: Map<string, FixtureAsset>;
@@ -61,6 +64,8 @@ export function createApp(deps: AppDependencies): Express {
     app.use(base, (_req, res, next) => ((res.locals.routeBase = base), next()), router);
   mount('/v1/stories', storiesRouter(deps.stories));
   mount('/v1/scripture', scriptureRouter(deps.scripture));
+  mount('/v1/me', meRouter(deps.accounts));
+  mount('/v1/account', accountRouter(deps.accounts));
 
   app.use(notFoundHandler);
   app.use(errorHandler(deps.log));

@@ -7,9 +7,11 @@ Expo app ──HTTPS──▶ Express API (this repo) ──▶ Supabase Postgre
                                              └─▶ API.Bible (server-side key only)
 ```
 
-This is the only public application API. The mobile app never talks to Supabase or
-API.Bible directly. Child profiles, preferences and progress stay on the device: there are no
-accounts, tracking, chat, payments or sync.
+This is the only public application API. The mobile app never reads or writes Supabase tables or
+calls API.Bible directly. The one exception is **Supabase Auth**: the app signs parents in with
+supabase-js (publishable key) and sends the access token here. Accounts are optional and for
+parents only; children never sign in. Without an account everything stays on the device; with
+one, only story progress and saved stories are synced. No tracking, chat or payments.
 
 **Contract version:** v1 (`schemaVersion: 1`). The source of truth is `src/contracts/v1.ts`.
 The generated JSON Schema is in `contracts/v1.schema.json`, and example responses are in `contracts/fixtures/`.
@@ -53,15 +55,21 @@ Success responses are `{ "data": ... }`. Errors are `{ "error": { "code", "messa
 | `GET /v1/scripture/translations` | `{items: Translation[]}` | Rights-approved translations only |
 | `GET /v1/scripture/passages/:passageId?translation=BSB` | `ScripturePassage` | Only passages referenced by published stories; `no-store` |
 | `GET /v1/scripture/audio/:chapterId` | — | Always `503 AUDIO_UNAVAILABLE` for now (feature-gated) |
+| `GET /v1/me/library` | `AccountLibrary` | Bearer token required; the signed-in parent's synced progress and bookmarks; `no-store` |
+| `PUT /v1/me/progress/:storyId` | `{saved}` | Body `{contentVersion, sceneId, completed, updatedAt}`; an older `updatedAt` is ignored (`saved:false`), future times clamp to now |
+| `PUT` / `DELETE /v1/me/bookmarks/:storyId` | — (204) | Add or remove a saved story |
+| `DELETE /v1/account` | — (204) | Deletes the synced rows, then the Supabase Auth user; tokens stop working |
 
 | Status | Codes |
 |---|---|
 | 400 | `BAD_REQUEST` (also unknown query params, bad cursor, unlisted translation) |
+| 401 | `UNAUTHENTICATED` (account routes: missing, invalid, expired or deleted-user token) |
+| 409 | `ACCOUNT_LIMIT` (500 progress rows or 500 bookmarks per account) |
 | 404 | `NOT_FOUND` (unknown/unpublished story, passage not in a published story) |
 | 413 | `PAYLOAD_TOO_LARGE` |
 | 429 | `RATE_LIMITED`, `QUOTA_EXCEEDED`, both with `Retry-After` |
 | 502 | `UPSTREAM_ERROR` (provider failure or a payload we cannot normalize confidently) |
-| 503 | `SCRIPTURE_UNAVAILABLE`, `AUDIO_UNAVAILABLE`, `SERVICE_UNAVAILABLE` |
+| 503 | `SCRIPTURE_UNAVAILABLE`, `AUDIO_UNAVAILABLE`, `SERVICE_UNAVAILABLE`, `ACCOUNTS_UNAVAILABLE` (fixtures mode, or Auth unreachable) |
 | 500 | `INTERNAL_ERROR` (generic; never leaks details) |
 
 Stories keep working when Scripture is disabled or the provider is down.

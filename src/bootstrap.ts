@@ -1,3 +1,6 @@
+import { SupabaseAuthGateway } from './modules/accounts/auth.js';
+import { SupabaseAccountRepository } from './modules/accounts/repository.js';
+import { AccountService } from './modules/accounts/service.js';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,6 +91,7 @@ export async function buildDependencies(config: Config, log: Logger): Promise<Ap
       stories: repo,
       log,
     }),
+    accounts: new AccountService(new SupabaseAccountRepository(db), new SupabaseAuthGateway(db), log),
     readiness: () => repo.ping(),
   };
 }

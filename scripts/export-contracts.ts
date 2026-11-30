@@ -36,6 +36,10 @@ const defs = {
   StoryManifestResponse: c.dataEnvelope(c.storyManifestSchema),
   TranslationListResponse: c.dataEnvelope(c.translationListSchema),
   ScripturePassageResponse: c.dataEnvelope(c.scripturePassageSchema),
+  AccountProgress: c.accountProgressSchema,
+  AccountLibrary: c.accountLibrarySchema,
+  AccountLibraryResponse: c.dataEnvelope(c.accountLibrarySchema),
+  ProgressRequest: c.progressBody,
 };
 
 const schemas: Record<string, unknown> = {};

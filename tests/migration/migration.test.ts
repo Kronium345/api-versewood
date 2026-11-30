@@ -26,12 +26,13 @@ const expectErr = async (name: string, q: string, params: unknown[], re: RegExp)
 await db.exec(`
   create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
   create schema storage;
+  create schema auth; create table auth.users (id uuid primary key);
   create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 `);
 for (const sql of migrations) await db.exec(sql);
 
 // grants
-for (const t of ['stories', 'story_versions', 'assets', 'scripture_translations', 'scripture_cache', 'provider_quota']) {
+for (const t of ['stories', 'story_versions', 'assets', 'scripture_translations', 'scripture_cache', 'provider_quota', 'account_progress', 'account_bookmarks']) {
   const r = await db.query<any>(`select has_table_privilege('anon', 'public.${t}', 'select') a, has_table_privilege('authenticated', 'public.${t}', 'insert') b, has_table_privilege('service_role', 'public.${t}', 'select') c`);
   ok(`grants on ${t}`, !r.rows[0].a && !r.rows[0].b && r.rows[0].c);
 }
@@ -132,6 +133,33 @@ ok('shorter max days purges longer entries', (await db.query<any>(`select count(
 await db.query<any>(`insert into scripture_cache values ('BSB','MRK.4.38',1,'{}', now(), now() + interval '7 days')`);
 await db.query<any>(`update scripture_translations set cache_allowed = false, max_cache_days = null where code='BSB'`);
 ok('revocation purges cache', (await db.query<any>(`select count(*)::int n from scripture_cache`)).rows[0].n === 0);
+
+// parent accounts (synced progress and bookmarks)
+for (const f of ["get_account_library(uuid)", "upsert_account_progress(uuid,text,integer,text,boolean,timestamptz)", "set_account_bookmark(uuid,text)", "delete_account_data(uuid)"]) {
+  const r = await db.query<any>(`select has_function_privilege('authenticated', 'public.${f}', 'execute') a, has_function_privilege('service_role', 'public.${f}', 'execute') s`);
+  ok(`execute ${f}`, !r.rows[0].a && r.rows[0].s);
+}
+const alice = '11111111-1111-1111-1111-111111111111', bob = '22222222-2222-2222-2222-222222222222';
+await db.query<any>(`insert into auth.users(id) values ($1), ($2)`, [alice, bob]);
+const up = async (user: string, at: string, scene: string) =>
+  (await db.query<any>(`select upsert_account_progress($1, 'peace-in-the-storm', 1, $2, false, $3::timestamptz) w`, [user, scene, at])).rows[0].w;
+ok('progress insert', (await up(alice, '2026-11-01T10:00:00Z', 'scene-2')) === true);
+ok('older progress ignored', (await up(alice, '2026-10-01T10:00:00Z', 'scene-1')) === false);
+ok('newer progress wins', (await up(alice, '2026-11-02T10:00:00Z', 'scene-3')) === true);
+await db.query<any>(`select upsert_account_progress($1, 'the-lost-sheep', 1, 's', false, now() + interval '10 days')`, [alice]);
+const clamped = (await db.query<any>(`select updated_at <= now() c from account_progress where user_id=$1 and story_id='the-lost-sheep'`, [alice])).rows[0]?.c;
+ok('future timestamps clamped', clamped === true);
+await expectErr('progress story id must be a slug', `select upsert_account_progress($1, 'Bad Id', 1, 's', false, now())`, [alice], /check constraint|violates/);
+await db.query<any>(`select set_account_bookmark($1, 'peace-in-the-storm')`, [alice]);
+await db.query<any>(`select set_account_bookmark($1, 'peace-in-the-storm')`, [alice]);
+const lib = (await db.query<any>(`select get_account_library($1) l`, [alice])).rows[0].l;
+ok('library shape', lib.progress.length === 2 && lib.progress.some((p: any) => p.storyId === 'peace-in-the-storm' && p.sceneId === 'scene-3') && lib.bookmarks.length === 1, JSON.stringify(lib));
+ok('library is per user', (await db.query<any>(`select get_account_library($1) l`, [bob])).rows[0].l.progress.length === 0);
+await db.query<any>(`select delete_account_data($1)`, [alice]);
+ok('delete_account_data clears rows', (await db.query<any>(`select (select count(*)::int from account_progress where user_id=$1) + (select count(*)::int from account_bookmarks where user_id=$1) n`, [alice])).rows[0].n === 0);
+await db.query<any>(`select set_account_bookmark($1, 'the-lost-sheep')`, [bob]);
+await db.query<any>(`delete from auth.users where id = $1`, [bob]);
+ok('rows cascade with the auth user', (await db.query<any>(`select count(*)::int n from account_bookmarks where user_id=$1`, [bob])).rows[0].n === 0);
 
 expect(failures).toEqual([]);
 });
