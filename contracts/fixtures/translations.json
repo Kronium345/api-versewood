@@ -1,0 +1,16 @@
+{
+  "request": "GET /v1/scripture/translations",
+  "status": 200,
+  "body": {
+    "data": {
+      "items": [
+        {
+          "code": "BSB",
+          "name": "Berean Standard Bible (local fixture — placeholder text)",
+          "copyright": "Local development fixture. Placeholder text only; not Scripture. Real attribution comes from API.Bible.",
+          "audioAvailable": false
+        }
+      ]
+    }
+  }
+}

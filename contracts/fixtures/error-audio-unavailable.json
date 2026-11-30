@@ -1,0 +1,11 @@
+{
+  "request": "GET /v1/scripture/audio/MRK.4",
+  "status": 503,
+  "body": {
+    "error": {
+      "code": "AUDIO_UNAVAILABLE",
+      "message": "Scripture audio is not available.",
+      "requestId": "00000000-0000-4000-8000-000000000000"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "peace-in-the-storm",
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "title": "Peace in the Storm",
+  "description": "Jesus and his friends cross the Sea of Galilee at night. A great storm rises, the disciples are afraid, and Jesus calms the wind and the waves.",
+  "testament": "new",
+  "reference": "Mark 4:35-41",
+  "themes": ["trust", "fear", "who Jesus is"],
+  "estimatedMinutes": 6,
+  "modes": ["explore"],
+  "aspectRatio": 1.7778,
+  "coverAsset": "cover",
+  "assets": [
+    { "id": "cover", "kind": "image", "file": "assets/cover.png" },
+    { "id": "crossing-sky", "kind": "image", "file": "assets/crossing-sky.png" },
+    { "id": "crossing-sea", "kind": "image", "file": "assets/crossing-sea.png" },
+    { "id": "crossing-boat", "kind": "image", "file": "assets/crossing-boat.png" },
+    { "id": "crossing-figures", "kind": "image", "file": "assets/crossing-figures.png" },
+    { "id": "crossing-foreground", "kind": "image", "file": "assets/crossing-foreground.png" },
+    { "id": "storm-sky", "kind": "image", "file": "assets/storm-sky.png" },
+    { "id": "storm-sea", "kind": "image", "file": "assets/storm-sea.png" },
+    { "id": "storm-boat", "kind": "image", "file": "assets/storm-boat.png" },
+    { "id": "storm-figures", "kind": "image", "file": "assets/storm-figures.png" },
+    { "id": "storm-foreground", "kind": "image", "file": "assets/storm-foreground.png" },
+    { "id": "wake-sky", "kind": "image", "file": "assets/wake-sky.png" },
+    { "id": "wake-sea", "kind": "image", "file": "assets/wake-sea.png" },
+    { "id": "wake-boat", "kind": "image", "file": "assets/wake-boat.png" },
+    { "id": "wake-figures", "kind": "image", "file": "assets/wake-figures.png" },
+    { "id": "wake-foreground", "kind": "image", "file": "assets/wake-foreground.png" },
+    { "id": "calm-sky", "kind": "image", "file": "assets/calm-sky.png" },
+    { "id": "calm-sea", "kind": "image", "file": "assets/calm-sea.png" },
+    { "id": "calm-boat", "kind": "image", "file": "assets/calm-boat.png" },
+    { "id": "calm-figures", "kind": "image", "file": "assets/calm-figures.png" },
+    { "id": "calm-foreground", "kind": "image", "file": "assets/calm-foreground.png" }
+  ],
+  "passageIds": ["MRK.4.35-MRK.4.41"],
+  "scenes": [
+    {
+      "id": "crossing",
+      "title": "Crossing the Sea",
+      "passageIds": ["MRK.4.35-MRK.4.36"],
+      "layers": [
+        { "id": "sky", "assetId": "crossing-sky", "x": 0, "y": 0, "width": 1, "height": 0.6, "zIndex": 0 },
+        { "id": "sea", "assetId": "crossing-sea", "x": 0, "y": 0.55, "width": 1, "height": 0.45, "zIndex": 1, "animation": "sway", "loop": true },
+        { "id": "boat", "assetId": "crossing-boat", "x": 0.3, "y": 0.45, "width": 0.4, "height": 0.3, "zIndex": 2, "animation": "float", "loop": true },
+        { "id": "figures", "assetId": "crossing-figures", "x": 0.38, "y": 0.38, "width": 0.24, "height": 0.22, "zIndex": 3 },
+        { "id": "foreground", "assetId": "crossing-foreground", "x": 0, "y": 0.85, "width": 1, "height": 0.15, "zIndex": 4 }
+      ],
+      "hotspots": [
+        { "id": "boat", "label": "The boat", "x": 0.3, "y": 0.45, "width": 0.4, "height": 0.3, "action": { "type": "reveal-text", "text": "Jesus had been teaching crowds all day. Now, as evening came, he and his friends set off across the lake in a fishing boat." } },
+        { "id": "continue", "label": "Continue", "x": 0.85, "y": 0.05, "width": 0.12, "height": 0.12, "action": { "type": "next-scene" } }
+      ],
+      "variants": {
+        "explore": { "text": "DRAFT RETELLING (needs editorial and theological review). At the end of a long day by the Sea of Galilee, Jesus told his disciples it was time to cross to the far shore. They left the crowd behind and pushed off in the boat, with other little boats following along." }
+      }
+    },
+    {
+      "id": "storm",
+      "title": "The Storm",
+      "passageIds": ["MRK.4.37"],
+      "layers": [
+        { "id": "sky", "assetId": "storm-sky", "x": 0, "y": 0, "width": 1, "height": 0.6, "zIndex": 0 },
+        { "id": "sea", "assetId": "storm-sea", "x": 0, "y": 0.55, "width": 1, "height": 0.45, "zIndex": 1, "animation": "sway", "loop": true },
+        { "id": "boat", "assetId": "storm-boat", "x": 0.3, "y": 0.45, "width": 0.4, "height": 0.3, "zIndex": 2, "animation": "sway", "loop": true },
+        { "id": "figures", "assetId": "storm-figures", "x": 0.38, "y": 0.38, "width": 0.24, "height": 0.22, "zIndex": 3 },
+        { "id": "foreground", "assetId": "storm-foreground", "x": 0, "y": 0.85, "width": 1, "height": 0.15, "zIndex": 4, "animation": "pulse", "loop": true }
+      ],
+      "hotspots": [
+        { "id": "waves", "label": "The waves", "x": 0, "y": 0.6, "width": 1, "height": 0.4, "action": { "type": "play-animation", "layerId": "foreground" } },
+        { "id": "continue", "label": "Continue", "x": 0.85, "y": 0.05, "width": 0.12, "height": 0.12, "action": { "type": "next-scene" } }
+      ],
+      "variants": {
+        "explore": { "text": "DRAFT RETELLING (needs editorial and theological review). Then a fierce wind began to blow. Huge waves crashed over the sides, and the boat started filling with water." }
+      }
+    },
+    {
+      "id": "wake",
+      "title": "Waking Jesus",
+      "passageIds": ["MRK.4.38"],
+      "layers": [
+        { "id": "sky", "assetId": "wake-sky", "x": 0, "y": 0, "width": 1, "height": 0.6, "zIndex": 0 },
+        { "id": "sea", "assetId": "wake-sea", "x": 0, "y": 0.55, "width": 1, "height": 0.45, "zIndex": 1, "animation": "sway", "loop": true },
+        { "id": "boat", "assetId": "wake-boat", "x": 0.3, "y": 0.45, "width": 0.4, "height": 0.3, "zIndex": 2, "animation": "sway", "loop": true },
+        { "id": "figures", "assetId": "wake-figures", "x": 0.38, "y": 0.38, "width": 0.24, "height": 0.22, "zIndex": 3 },
+        { "id": "foreground", "assetId": "wake-foreground", "x": 0, "y": 0.85, "width": 1, "height": 0.15, "zIndex": 4 }
+      ],
+      "hotspots": [
+        { "id": "stern", "label": "The back of the boat", "x": 0.55, "y": 0.4, "width": 0.15, "height": 0.25, "action": { "type": "reveal-text", "text": "Jesus was asleep in the back of the boat, resting his head on a cushion." } },
+        { "id": "continue", "label": "Continue", "x": 0.85, "y": 0.05, "width": 0.12, "height": 0.12, "action": { "type": "next-scene" } }
+      ],
+      "variants": {
+        "explore": { "text": "DRAFT RETELLING (needs editorial and theological review). The disciples were terrified. They shook Jesus awake, shouting over the storm and asking him whether he cared that they were sinking." }
+      }
+    },
+    {
+      "id": "calm",
+      "title": "Peace, Be Still",
+      "passageIds": ["MRK.4.39-MRK.4.41"],
+      "layers": [
+        { "id": "sky", "assetId": "calm-sky", "x": 0, "y": 0, "width": 1, "height": 0.6, "zIndex": 0, "animation": "fade" },
+        { "id": "sea", "assetId": "calm-sea", "x": 0, "y": 0.55, "width": 1, "height": 0.45, "zIndex": 1 },
+        { "id": "boat", "assetId": "calm-boat", "x": 0.3, "y": 0.45, "width": 0.4, "height": 0.3, "zIndex": 2 },
+        { "id": "figures", "assetId": "calm-figures", "x": 0.38, "y": 0.38, "width": 0.24, "height": 0.22, "zIndex": 3 },
+        { "id": "foreground", "assetId": "calm-foreground", "x": 0, "y": 0.85, "width": 1, "height": 0.15, "zIndex": 4 }
+      ],
+      "hotspots": [
+        { "id": "water", "label": "The water", "x": 0, "y": 0.6, "width": 1, "height": 0.4, "action": { "type": "reveal-text", "text": "When Jesus spoke, the wind stopped and the lake became completely calm." } },
+        { "id": "continue", "label": "Continue", "x": 0.85, "y": 0.05, "width": 0.12, "height": 0.12, "action": { "type": "next-scene" } }
+      ],
+      "variants": {
+        "explore": { "text": "DRAFT RETELLING (needs editorial and theological review). Jesus stood up and commanded the wind and the waves to be calm. Straight away the wind stopped and the water lay flat and quiet. Jesus gently asked his friends why they had been so frightened, and whether they trusted him. The disciples were filled with wonder and asked one another what kind of person this could be, if even the wind and the sea did what he said." }
+      }
+    }
+  ],
+  "reflectionQuestions": {
+    "explore": [
+      "What do you think the disciples felt when the waves came into the boat?",
+      "What did Jesus do when his friends asked for help?",
+      "What can you do when you feel afraid?"
+    ]
+  },
+  "relatedStoryIds": []
+}

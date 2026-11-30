@@ -1,0 +1,36 @@
+{
+  "request": "GET /v1/stories?limit=20",
+  "status": 200,
+  "body": {
+    "data": {
+      "items": [
+        {
+          "id": "peace-in-the-storm",
+          "title": "Peace in the Storm",
+          "description": "Jesus and his friends cross the Sea of Galilee at night. A great storm rises, the disciples are afraid, and Jesus calms the wind and the waves.",
+          "testament": "new",
+          "reference": "Mark 4:35-41",
+          "coverAsset": {
+            "id": "cover",
+            "kind": "image",
+            "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6.png",
+            "sha256": "e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6",
+            "bytes": 2200,
+            "mime": "image/png"
+          },
+          "themes": [
+            "trust",
+            "fear",
+            "who Jesus is"
+          ],
+          "estimatedMinutes": 6,
+          "modes": [
+            "explore"
+          ],
+          "contentVersion": 1
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+}

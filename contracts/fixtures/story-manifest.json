@@ -1,0 +1,567 @@
+{
+  "request": "GET /v1/stories/peace-in-the-storm",
+  "status": 200,
+  "body": {
+    "data": {
+      "id": "peace-in-the-storm",
+      "title": "Peace in the Storm",
+      "description": "Jesus and his friends cross the Sea of Galilee at night. A great storm rises, the disciples are afraid, and Jesus calms the wind and the waves.",
+      "testament": "new",
+      "reference": "Mark 4:35-41",
+      "coverAsset": {
+        "id": "cover",
+        "kind": "image",
+        "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6.png",
+        "sha256": "e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6",
+        "bytes": 2200,
+        "mime": "image/png"
+      },
+      "themes": [
+        "trust",
+        "fear",
+        "who Jesus is"
+      ],
+      "estimatedMinutes": 6,
+      "modes": [
+        "explore"
+      ],
+      "contentVersion": 1,
+      "schemaVersion": 1,
+      "aspectRatio": 1.7778,
+      "assets": [
+        {
+          "id": "cover",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6.png",
+          "sha256": "e64fa09a4a8c8737c18fc17169c808ace2b913665264e79d01dc20236de12ff6",
+          "bytes": 2200,
+          "mime": "image/png"
+        },
+        {
+          "id": "crossing-sky",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/58295529ded0f4b001226be874698986e151f72a6b00e9e6e403640baf003c26.png",
+          "sha256": "58295529ded0f4b001226be874698986e151f72a6b00e9e6e403640baf003c26",
+          "bytes": 156,
+          "mime": "image/png"
+        },
+        {
+          "id": "crossing-sea",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e3f9e2cd5d2e7a448301bb28862c292c7e560b3cf59d52df84fc35926fb8baa3.png",
+          "sha256": "e3f9e2cd5d2e7a448301bb28862c292c7e560b3cf59d52df84fc35926fb8baa3",
+          "bytes": 119,
+          "mime": "image/png"
+        },
+        {
+          "id": "crossing-boat",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e62ef019b4357731579ac79980de00fa32a5b3f02e1a4eb7ddc5fd0d912fb95e.png",
+          "sha256": "e62ef019b4357731579ac79980de00fa32a5b3f02e1a4eb7ddc5fd0d912fb95e",
+          "bytes": 92,
+          "mime": "image/png"
+        },
+        {
+          "id": "crossing-figures",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/ef64606bdcd21bac3a8600925745b4f36b87365bf41ff3c1ef710d088e24b80f.png",
+          "sha256": "ef64606bdcd21bac3a8600925745b4f36b87365bf41ff3c1ef710d088e24b80f",
+          "bytes": 87,
+          "mime": "image/png"
+        },
+        {
+          "id": "crossing-foreground",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/b7384379fbaf8c3ffb3106e54477c12f547f8fbecb8ffd7edf8dbbac116baf41.png",
+          "sha256": "b7384379fbaf8c3ffb3106e54477c12f547f8fbecb8ffd7edf8dbbac116baf41",
+          "bytes": 101,
+          "mime": "image/png"
+        },
+        {
+          "id": "storm-sky",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/627deb038d87a356411615747a6c9cdc51675cf89afe6bc40511e34e967b418a.png",
+          "sha256": "627deb038d87a356411615747a6c9cdc51675cf89afe6bc40511e34e967b418a",
+          "bytes": 157,
+          "mime": "image/png"
+        },
+        {
+          "id": "storm-sea",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/e81e6dd3bedc9016ad6208346f9ed8a9d012980e7cc89a893c3a78e2e719d6c1.png",
+          "sha256": "e81e6dd3bedc9016ad6208346f9ed8a9d012980e7cc89a893c3a78e2e719d6c1",
+          "bytes": 120,
+          "mime": "image/png"
+        },
+        {
+          "id": "storm-boat",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/834edc5ad64ff98038cd7c1741b59a1ec7c9dfc0dfe9f1b442a8ef22fa98a90e.png",
+          "sha256": "834edc5ad64ff98038cd7c1741b59a1ec7c9dfc0dfe9f1b442a8ef22fa98a90e",
+          "bytes": 92,
+          "mime": "image/png"
+        },
+        {
+          "id": "storm-figures",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/000d5da1876a4691667ab90d6c5403253bc247956583c95ec4c2d7f4c661c862.png",
+          "sha256": "000d5da1876a4691667ab90d6c5403253bc247956583c95ec4c2d7f4c661c862",
+          "bytes": 87,
+          "mime": "image/png"
+        },
+        {
+          "id": "storm-foreground",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/7269d5cbb4e34a890e4c048d96293da330e4c63b83780cdac9ea316474600b2a.png",
+          "sha256": "7269d5cbb4e34a890e4c048d96293da330e4c63b83780cdac9ea316474600b2a",
+          "bytes": 101,
+          "mime": "image/png"
+        },
+        {
+          "id": "wake-sky",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/431abc1f5d23c51d4827eab4025d79f79920b3c1b2e2044184bd1a206ea40cd9.png",
+          "sha256": "431abc1f5d23c51d4827eab4025d79f79920b3c1b2e2044184bd1a206ea40cd9",
+          "bytes": 157,
+          "mime": "image/png"
+        },
+        {
+          "id": "wake-sea",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/15f2965e6cbe67589da31540862dfa7e163f3edca5aaabe176900c9002d4b6ab.png",
+          "sha256": "15f2965e6cbe67589da31540862dfa7e163f3edca5aaabe176900c9002d4b6ab",
+          "bytes": 119,
+          "mime": "image/png"
+        },
+        {
+          "id": "wake-boat",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/81d369aa876ee8df11b50e3920c3e321599a8886a810b5d944cbe15dc664a352.png",
+          "sha256": "81d369aa876ee8df11b50e3920c3e321599a8886a810b5d944cbe15dc664a352",
+          "bytes": 92,
+          "mime": "image/png"
+        },
+        {
+          "id": "wake-figures",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/1d6796125688ec4c84412a288ebf3c8955be1bd1a6fe41ace5ea900c2be86b1d.png",
+          "sha256": "1d6796125688ec4c84412a288ebf3c8955be1bd1a6fe41ace5ea900c2be86b1d",
+          "bytes": 87,
+          "mime": "image/png"
+        },
+        {
+          "id": "wake-foreground",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/b9886745d1e6e318f50e8f6d086fb338510ba74634f0b701b50ba14817d5c185.png",
+          "sha256": "b9886745d1e6e318f50e8f6d086fb338510ba74634f0b701b50ba14817d5c185",
+          "bytes": 101,
+          "mime": "image/png"
+        },
+        {
+          "id": "calm-sky",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/587422bef13a9748ec655a45327e3029703b38de042d143d659d85d0d68c2832.png",
+          "sha256": "587422bef13a9748ec655a45327e3029703b38de042d143d659d85d0d68c2832",
+          "bytes": 157,
+          "mime": "image/png"
+        },
+        {
+          "id": "calm-sea",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/c374d162e7e427005d0c84ad69c60a2247989ec5cb7a59ed77d9964caaa989d8.png",
+          "sha256": "c374d162e7e427005d0c84ad69c60a2247989ec5cb7a59ed77d9964caaa989d8",
+          "bytes": 119,
+          "mime": "image/png"
+        },
+        {
+          "id": "calm-boat",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/0f4c7b3763666e545fa9c78934d9b41e7a542ecdc74cc662a7d5e1022b8b92db.png",
+          "sha256": "0f4c7b3763666e545fa9c78934d9b41e7a542ecdc74cc662a7d5e1022b8b92db",
+          "bytes": 93,
+          "mime": "image/png"
+        },
+        {
+          "id": "calm-figures",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/5171a5fea0de24d3b053867d5a2de314d0b448269a30ef1d90598cd17de1f396.png",
+          "sha256": "5171a5fea0de24d3b053867d5a2de314d0b448269a30ef1d90598cd17de1f396",
+          "bytes": 87,
+          "mime": "image/png"
+        },
+        {
+          "id": "calm-foreground",
+          "kind": "image",
+          "url": "http://localhost:3000/fixtures/assets/stories/peace-in-the-storm/1/8d88271464f7f54aacb308918b9003e9a834f10dc968b876bb0fe422651107e7.png",
+          "sha256": "8d88271464f7f54aacb308918b9003e9a834f10dc968b876bb0fe422651107e7",
+          "bytes": 101,
+          "mime": "image/png"
+        }
+      ],
+      "passageIds": [
+        "MRK.4.35-MRK.4.41"
+      ],
+      "scenes": [
+        {
+          "id": "crossing",
+          "title": "Crossing the Sea",
+          "passageIds": [
+            "MRK.4.35-MRK.4.36"
+          ],
+          "layers": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.6,
+              "id": "sky",
+              "assetId": "crossing-sky",
+              "zIndex": 0
+            },
+            {
+              "x": 0,
+              "y": 0.55,
+              "width": 1,
+              "height": 0.45,
+              "id": "sea",
+              "assetId": "crossing-sea",
+              "zIndex": 1,
+              "animation": "sway",
+              "loop": true
+            },
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "width": 0.4,
+              "height": 0.3,
+              "id": "boat",
+              "assetId": "crossing-boat",
+              "zIndex": 2,
+              "animation": "float",
+              "loop": true
+            },
+            {
+              "x": 0.38,
+              "y": 0.38,
+              "width": 0.24,
+              "height": 0.22,
+              "id": "figures",
+              "assetId": "crossing-figures",
+              "zIndex": 3
+            },
+            {
+              "x": 0,
+              "y": 0.85,
+              "width": 1,
+              "height": 0.15,
+              "id": "foreground",
+              "assetId": "crossing-foreground",
+              "zIndex": 4
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "width": 0.4,
+              "height": 0.3,
+              "id": "boat",
+              "label": "The boat",
+              "action": {
+                "type": "reveal-text",
+                "text": "Jesus had been teaching crowds all day. Now, as evening came, he and his friends set off across the lake in a fishing boat."
+              }
+            },
+            {
+              "x": 0.85,
+              "y": 0.05,
+              "width": 0.12,
+              "height": 0.12,
+              "id": "continue",
+              "label": "Continue",
+              "action": {
+                "type": "next-scene"
+              }
+            }
+          ],
+          "variants": {
+            "explore": {
+              "text": "DRAFT RETELLING (needs editorial and theological review). At the end of a long day by the Sea of Galilee, Jesus told his disciples it was time to cross to the far shore. They left the crowd behind and pushed off in the boat, with other little boats following along."
+            }
+          }
+        },
+        {
+          "id": "storm",
+          "title": "The Storm",
+          "passageIds": [
+            "MRK.4.37"
+          ],
+          "layers": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.6,
+              "id": "sky",
+              "assetId": "storm-sky",
+              "zIndex": 0
+            },
+            {
+              "x": 0,
+              "y": 0.55,
+              "width": 1,
+              "height": 0.45,
+              "id": "sea",
+              "assetId": "storm-sea",
+              "zIndex": 1,
+              "animation": "sway",
+              "loop": true
+            },
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "width": 0.4,
+              "height": 0.3,
+              "id": "boat",
+              "assetId": "storm-boat",
+              "zIndex": 2,
+              "animation": "sway",
+              "loop": true
+            },
+            {
+              "x": 0.38,
+              "y": 0.38,
+              "width": 0.24,
+              "height": 0.22,
+              "id": "figures",
+              "assetId": "storm-figures",
+              "zIndex": 3
+            },
+            {
+              "x": 0,
+              "y": 0.85,
+              "width": 1,
+              "height": 0.15,
+              "id": "foreground",
+              "assetId": "storm-foreground",
+              "zIndex": 4,
+              "animation": "pulse",
+              "loop": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 0,
+              "y": 0.6,
+              "width": 1,
+              "height": 0.4,
+              "id": "waves",
+              "label": "The waves",
+              "action": {
+                "type": "play-animation",
+                "layerId": "foreground"
+              }
+            },
+            {
+              "x": 0.85,
+              "y": 0.05,
+              "width": 0.12,
+              "height": 0.12,
+              "id": "continue",
+              "label": "Continue",
+              "action": {
+                "type": "next-scene"
+              }
+            }
+          ],
+          "variants": {
+            "explore": {
+              "text": "DRAFT RETELLING (needs editorial and theological review). Then a fierce wind began to blow. Huge waves crashed over the sides, and the boat started filling with water."
+            }
+          }
+        },
+        {
+          "id": "wake",
+          "title": "Waking Jesus",
+          "passageIds": [
+            "MRK.4.38"
+          ],
+          "layers": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.6,
+              "id": "sky",
+              "assetId": "wake-sky",
+              "zIndex": 0
+            },
+            {
+              "x": 0,
+              "y": 0.55,
+              "width": 1,
+              "height": 0.45,
+              "id": "sea",
+              "assetId": "wake-sea",
+              "zIndex": 1,
+              "animation": "sway",
+              "loop": true
+            },
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "width": 0.4,
+              "height": 0.3,
+              "id": "boat",
+              "assetId": "wake-boat",
+              "zIndex": 2,
+              "animation": "sway",
+              "loop": true
+            },
+            {
+              "x": 0.38,
+              "y": 0.38,
+              "width": 0.24,
+              "height": 0.22,
+              "id": "figures",
+              "assetId": "wake-figures",
+              "zIndex": 3
+            },
+            {
+              "x": 0,
+              "y": 0.85,
+              "width": 1,
+              "height": 0.15,
+              "id": "foreground",
+              "assetId": "wake-foreground",
+              "zIndex": 4
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 0.55,
+              "y": 0.4,
+              "width": 0.15,
+              "height": 0.25,
+              "id": "stern",
+              "label": "The back of the boat",
+              "action": {
+                "type": "reveal-text",
+                "text": "Jesus was asleep in the back of the boat, resting his head on a cushion."
+              }
+            },
+            {
+              "x": 0.85,
+              "y": 0.05,
+              "width": 0.12,
+              "height": 0.12,
+              "id": "continue",
+              "label": "Continue",
+              "action": {
+                "type": "next-scene"
+              }
+            }
+          ],
+          "variants": {
+            "explore": {
+              "text": "DRAFT RETELLING (needs editorial and theological review). The disciples were terrified. They shook Jesus awake, shouting over the storm and asking him whether he cared that they were sinking."
+            }
+          }
+        },
+        {
+          "id": "calm",
+          "title": "Peace, Be Still",
+          "passageIds": [
+            "MRK.4.39-MRK.4.41"
+          ],
+          "layers": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.6,
+              "id": "sky",
+              "assetId": "calm-sky",
+              "zIndex": 0,
+              "animation": "fade"
+            },
+            {
+              "x": 0,
+              "y": 0.55,
+              "width": 1,
+              "height": 0.45,
+              "id": "sea",
+              "assetId": "calm-sea",
+              "zIndex": 1
+            },
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "width": 0.4,
+              "height": 0.3,
+              "id": "boat",
+              "assetId": "calm-boat",
+              "zIndex": 2
+            },
+            {
+              "x": 0.38,
+              "y": 0.38,
+              "width": 0.24,
+              "height": 0.22,
+              "id": "figures",
+              "assetId": "calm-figures",
+              "zIndex": 3
+            },
+            {
+              "x": 0,
+              "y": 0.85,
+              "width": 1,
+              "height": 0.15,
+              "id": "foreground",
+              "assetId": "calm-foreground",
+              "zIndex": 4
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 0,
+              "y": 0.6,
+              "width": 1,
+              "height": 0.4,
+              "id": "water",
+              "label": "The water",
+              "action": {
+                "type": "reveal-text",
+                "text": "When Jesus spoke, the wind stopped and the lake became completely calm."
+              }
+            },
+            {
+              "x": 0.85,
+              "y": 0.05,
+              "width": 0.12,
+              "height": 0.12,
+              "id": "continue",
+              "label": "Continue",
+              "action": {
+                "type": "next-scene"
+              }
+            }
+          ],
+          "variants": {
+            "explore": {
+              "text": "DRAFT RETELLING (needs editorial and theological review). Jesus stood up and commanded the wind and the waves to be calm. Straight away the wind stopped and the water lay flat and quiet. Jesus gently asked his friends why they had been so frightened, and whether they trusted him. The disciples were filled with wonder and asked one another what kind of person this could be, if even the wind and the sea did what he said."
+            }
+          }
+        }
+      ],
+      "reflectionQuestions": {
+        "explore": [
+          "What do you think the disciples felt when the waves came into the boat?",
+          "What did Jesus do when his friends asked for help?",
+          "What can you do when you feel afraid?"
+        ]
+      },
+      "relatedStoryIds": []
+    }
+  }
+}

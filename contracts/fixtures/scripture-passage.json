@@ -1,0 +1,44 @@
+{
+  "request": "GET /v1/scripture/passages/MRK.4.35-MRK.4.41?translation=BSB",
+  "status": 200,
+  "body": {
+    "data": {
+      "translation": "BSB",
+      "passageId": "MRK.4.35-MRK.4.41",
+      "reference": "MRK 4:35-41 (fixture)",
+      "copyright": "Local development fixture. Placeholder text only; not Scripture. Real attribution comes from API.Bible.",
+      "attributionUrl": "https://example.com/versewood-fixture-attribution",
+      "verses": [
+        {
+          "id": "MRK.4.35",
+          "text": "[Placeholder text for MRK.4.35. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.36",
+          "text": "[Placeholder text for MRK.4.36. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.37",
+          "text": "[Placeholder text for MRK.4.37. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.38",
+          "text": "[Placeholder text for MRK.4.38. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.39",
+          "text": "[Placeholder text for MRK.4.39. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.40",
+          "text": "[Placeholder text for MRK.4.40. Not Scripture.]"
+        },
+        {
+          "id": "MRK.4.41",
+          "text": "[Placeholder text for MRK.4.41. Not Scripture.]"
+        }
+      ],
+      "cacheExpiresAt": null
+    }
+  }
+}

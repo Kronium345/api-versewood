@@ -1,0 +1,11 @@
+{
+  "request": "GET /v1/stories?limit=0",
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "BAD_REQUEST",
+      "message": "The request was invalid.",
+      "requestId": "00000000-0000-4000-8000-000000000000"
+    }
+  }
+}

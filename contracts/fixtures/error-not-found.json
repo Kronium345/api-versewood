@@ -1,0 +1,11 @@
+{
+  "request": "GET /v1/stories/does-not-exist",
+  "status": 404,
+  "body": {
+    "error": {
+      "code": "NOT_FOUND",
+      "message": "Story not found.",
+      "requestId": "00000000-0000-4000-8000-000000000000"
+    }
+  }
+}

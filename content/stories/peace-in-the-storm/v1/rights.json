@@ -1,0 +1,128 @@
+{
+  "cover": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "crossing-sky": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "crossing-sea": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "crossing-boat": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "crossing-figures": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "crossing-foreground": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "storm-sky": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "storm-sea": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "storm-boat": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "storm-figures": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "storm-foreground": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "wake-sky": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "wake-sea": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "wake-boat": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "wake-figures": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "wake-foreground": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "calm-sky": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "calm-sea": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "calm-boat": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "calm-figures": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  },
+  "calm-foreground": {
+    "licenseType": "placeholder-generated",
+    "creator": "Versewood fixture generator (scripts/generate-fixture-assets.ts)",
+    "sourceUrl": null,
+    "attribution": null
+  }
+}

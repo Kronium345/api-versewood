@@ -1,0 +1,9 @@
+{
+  "request": "GET /health",
+  "status": 200,
+  "body": {
+    "data": {
+      "status": "ok"
+    }
+  }
+}
