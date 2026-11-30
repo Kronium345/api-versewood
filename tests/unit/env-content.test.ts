@@ -25,7 +25,7 @@ describe('config', () => {
 
   it.each<[string, Record<string, string>, RegExp]>([
     ['fixtures in production', { ...live, DATA_MODE: 'fixtures' }, /fixtures is not allowed/],
-    ['missing data mode', { NODE_ENV: 'development' }, /DATA_MODE/],
+    ['missing data mode in production', { ...live, DATA_MODE: '' }, /DATA_MODE/],
     ['live without supabase', { NODE_ENV: 'development', DATA_MODE: 'live' }, /requires SUPABASE_URL/],
     ['publishable key as server key', { ...live, SUPABASE_SERVICE_ROLE_KEY: 'sb_publishable_x' }, /secret key/],
     ['non-approved provider origin', { ...live, BIBLE_API_BASE_URL: 'https://evil.example/v1' }, /rest\.api\.bible/],
@@ -37,6 +37,10 @@ describe('config', () => {
   ])('rejects %s', (_n, env, pattern) => {
     expect(() => loadConfig(env)).toThrow(ConfigError);
     expect(() => loadConfig(env)).toThrow(pattern);
+  });
+
+  it('defaults to fixtures mode in development with an empty environment', () => {
+    expect(loadConfig({}).dataMode).toBe('fixtures');
   });
 
   it('never includes secret values in config errors', () => {

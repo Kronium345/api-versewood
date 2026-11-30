@@ -1,0 +1,54 @@
+# Render Blueprint for the Versewood API.
+# Deploys are triggered by CI (.github/workflows/ci.yml) via RENDER_DEPLOY_HOOK_URL only after
+# lint, typecheck, build and tests pass, so Render's own auto-deploy is off.
+services:
+  - type: web
+    name: api-versewood
+    runtime: node
+    plan: free # free instances sleep when idle (cold start on first request); upgrade when launching
+    region: frankfurt # closest Render region to the UK/EU users and the Supabase EU project
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_MODE
+        value: live
+      - key: LOG_LEVEL
+        value: info
+      # Render terminates TLS at one load balancer in front of the service.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: BIBLE_API_BASE_URL
+        value: https://rest.api.bible/v1
+      - key: BIBLE_DEFAULT_TRANSLATION
+        value: BSB
+      - key: BIBLE_CACHE_ENABLED
+        value: "false"
+      - key: BIBLE_CACHE_TTL_DAYS
+        value: "14"
+      - key: BIBLE_MONTHLY_REQUEST_BUDGET
+        value: "5000"
+      - key: BIBLE_AUDIO_ENABLED
+        value: "false"
+      - key: BIBLE_AUDIO_DOWNLOAD_ALLOWED
+        value: "false"
+      - key: BIBLE_COMMERCIAL_APPROVED
+        value: "false"
+      # Secrets: set in the Render dashboard (sync: false = never stored in this file).
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PUBLIC_ASSET_ORIGIN
+        sync: false
+      - key: BIBLE_API_KEY
+        sync: false
+      - key: BIBLE_BSB_ID
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

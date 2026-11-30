@@ -20,7 +20,7 @@ Requires Node ≥ 24.11 (see `.nvmrc`) and npm.
 
 ```sh
 npm install
-cp .env.example .env          # DATA_MODE=fixtures by default
+cp .env.example .env          # optional: fixtures mode is the default outside production
 npm run dev                   # http://localhost:3000
 ```
 
@@ -72,7 +72,8 @@ Stories keep working when Scripture is disabled or the provider is down.
 |---|---|
 | `npm run dev` / `build` / `start` | Develop / compile to `dist/` / run compiled |
 | `npm run lint` / `typecheck` | ESLint (type-aware) / `tsc --noEmit` |
-| `npm test` | Unit and API (Supertest) tests; no network or credentials |
+| `npm test` | Unit and API (Supertest) tests; no network, Docker or credentials |
+| `npm run test:migration` | Runs the migration on in-process Postgres (PGlite) and checks grants, RLS, publishing, rollback, quota and cache rules. Needs about 1.5 GB of free memory |
 | `npm run test:integration` | DB tests against **local** Supabase (see below) |
 | `npm run contracts:export` | Regenerate `contracts/v1.schema.json` and `contracts/fixtures/*` |
 | `npm run content:validate [dir]` | Offline validation of story content directories |
@@ -118,6 +119,28 @@ To run the API against local Supabase, set `DATA_MODE=live`, `SUPABASE_URL=http:
 - Storage buckets: `story-drafts` (private) and `story-assets` (public-read). No storage policies exist, so there are no public uploads, lists or writes.
 
 **Migrations are applied explicitly.** Never `db reset` a remote project. To roll back a remote migration, write a new forward migration. Test it on a branch or staging project first.
+
+## Deploy (Render)
+
+`render.yaml` defines the `api-versewood` web service: Node 24, `frankfurt`, health check `/health`, auto-deploy **off**.
+GitHub Actions (`.github/workflows/ci.yml`) runs these jobs on every push and PR:
+
+- lint, typecheck, build and tests
+- content validation and a contract-drift check
+- the Supabase DB tests
+
+On `main`, once those pass, it POSTs to the `RENDER_DEPLOY_HOOK_URL` secret.
+
+One-time setup:
+
+1. In Render, go to **New → Blueprint** and select this repo. It reads `render.yaml`.
+2. Set the secret env vars in the Render dashboard: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (the secret key), `PUBLIC_ASSET_ORIGIN` (the Supabase project URL), and later `BIBLE_API_KEY` and `BIBLE_BSB_ID`. Leave `CORS_ALLOWED_ORIGINS` empty unless a browser client needs it.
+3. Copy **Settings → Deploy Hook** into the GitHub repo secret `RENDER_DEPLOY_HOOK_URL`.
+4. Apply migrations to the remote project explicitly. CI never does this:
+   `npx supabase link --project-ref <ref>`, then `npx supabase db push`.
+
+`TRUST_PROXY_HOPS=1` assumes Render's single load balancer. After the first deploy, confirm rate limiting keys on the client IP rather than the proxy's.
+The free plan sleeps when idle, so expect a cold start of a few seconds; upgrade before launch.
 
 ## Content publishing workflow
 
@@ -179,6 +202,6 @@ These are not done, and nothing here claims they are:
 3. **FUMS:** API.Bible docs say FUMS is required for web apps and may be skipped for native-only apps. Confirm this applies to Versewood (native app via proxy). The server currently drops `meta.fumsToken`.
 4. **Audio:** the docs don't specify units for `expiresAt` or the format of timecode `start`/`end`, and audio needs separate licensing. Enabling it is refused at startup until those are verified against a real response.
 5. **Content:** the art is generated placeholders, and the retelling text is an original **DRAFT** that needs editorial and theological review. No memory verse is set (it needs approval).
-6. **Deployment:** no host, region or budget selected. A Dockerfile will be added once a target is chosen.
+6. **Deployment:** Render is configured (`render.yaml`, CI deploy hook). The service and secrets still need creating in the Render dashboard.
 7. **Rate limiting:** for multiple instances, add a shared store such as Redis or Postgres.
-8. **DB integration tests:** written, but not yet run. Local Docker ran out of memory on the development machine, so run `npm run db:start` and then `npm run test:integration` when resources allow.
+8. **DB integration tests:** the migration is verified in-process with `npm run test:migration` (and in CI). The full Supabase suite (anon key, storage, PostgREST) runs in CI. Locally it needs Docker with enough free RAM.

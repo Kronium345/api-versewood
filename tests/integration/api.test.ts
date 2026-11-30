@@ -108,6 +108,15 @@ describe('stories', () => {
     expect((await request(app).get('/v1/stories')).body.data.items).toEqual([]);
   });
 
+  it('returns 503 (not 500) when the database is unavailable', async () => {
+    const { app, repo } = await buildTestApp();
+    const down = () => Promise.reject(new Error('connection refused'));
+    repo.listPublished = down;
+    repo.getPublished = down;
+    expectError(await request(app).get('/v1/stories'), 503, 'SERVICE_UNAVAILABLE');
+    expectError(await request(app).get('/v1/stories/peace-in-the-storm'), 503, 'SERVICE_UNAVAILABLE');
+  });
+
   it('rejects invalid story ids', async () => {
     const { app } = await buildTestApp();
     expectError(await request(app).get('/v1/stories/Not_A_Slug'), 400, 'BAD_REQUEST');

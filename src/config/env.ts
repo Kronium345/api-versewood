@@ -18,7 +18,8 @@ const rawSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
-  DATA_MODE: z.enum(['fixtures', 'live']),
+  // Optional in development/test (defaults to fixtures); production must set DATA_MODE=live.
+  DATA_MODE: z.enum(['fixtures', 'live']).optional(),
   SUPABASE_URL: optionalString,
   SUPABASE_SERVICE_ROLE_KEY: optionalString,
   BIBLE_API_KEY: optionalString,
@@ -84,10 +85,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const parsed = rawSchema.safeParse(env);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path.join('.')).join(', ');
-    throw new ConfigError(`Invalid configuration: ${fields}`);
+    throw new ConfigError(`Invalid configuration: ${fields} (see .env.example)`);
   }
-  const e = parsed.data;
-  const prod = e.NODE_ENV === 'production';
+  const prod = parsed.data.NODE_ENV === 'production';
+  if (prod && !parsed.data.DATA_MODE) throw new ConfigError('DATA_MODE=live must be set explicitly in production');
+  const e = { ...parsed.data, DATA_MODE: parsed.data.DATA_MODE ?? 'fixtures' };
 
   if (prod && e.DATA_MODE === 'fixtures') {
     throw new ConfigError('DATA_MODE=fixtures is not allowed in production');

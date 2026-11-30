@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { storyManifestSchema, storySlug, summaryOf, type StoryManifest, type StorySummary } from '../../contracts/v1.js';
-import { badRequest, notFound } from '../../lib/errors.js';
+import { badRequest, notFound, serviceUnavailable } from '../../lib/errors.js';
 import type { Logger } from '../../lib/logger.js';
 import type { PublishedStoryRow, StoryKey, StoryRepository } from './repository.js';
 
@@ -45,6 +45,15 @@ export function assetUrlAllowed(url: string, policy: AssetUrlPolicy): boolean {
   return policy.allowedOrigins.length === 0 || policy.allowedOrigins.includes(u.origin);
 }
 
+/** Storage failures are availability problems (503), never generic 500s. */
+async function guarded<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    throw serviceUnavailable(err);
+  }
+}
+
 export interface StoryDetail {
   manifest: StoryManifest;
   etag: string;
@@ -78,7 +87,7 @@ export class StoryService {
 
   async list(limit: number, cursor: string | undefined): Promise<{ items: StorySummary[]; nextCursor: string | null }> {
     const after = cursor ? decodeCursor(cursor) : null;
-    const rows = await this.repo.listPublished(limit + 1, after);
+    const rows = await guarded(() => this.repo.listPublished(limit + 1, after));
     const page = rows.slice(0, limit);
     const items: StorySummary[] = [];
     for (const row of page) {
@@ -93,7 +102,7 @@ export class StoryService {
 
   async get(storyId: string): Promise<StoryDetail> {
     if (!storySlug.safeParse(storyId).success) throw badRequest('Invalid story id.');
-    const row = await this.repo.getPublished(storyId);
+    const row = await guarded(() => this.repo.getPublished(storyId));
     if (!row) throw notFound('Story not found.');
     const m = this.validate(row);
     if (!m) throw notFound('Story not found.');

@@ -25,6 +25,9 @@ const PUBLIC = 'story-assets';
 
 class CliError extends Error {}
 
+/** Registry ids are namespaced per story version; manifest asset ids are only unique per manifest. */
+export const registryId = (storyId: string, version: number, assetId: string) => `${storyId}.v${version}.${assetId}`;
+
 function env(name: string): string {
   const v = process.env[name]?.trim();
   if (!v) throw new CliError(`${name} is required`);
@@ -69,16 +72,17 @@ async function stage(db: SupabaseClient, dir: string): Promise<void> {
   if (existing && existing.status !== 'draft') throw new CliError(`v${m.contentVersion} is ${existing.status}; create a new contentVersion instead`);
 
   for (const a of built.assets) {
-    const row = check<{ storage_path: string; sha256: string; bytes: number; mime: string; kind: string } | null>(await db.from('assets').select('storage_path, sha256, bytes, mime, kind').eq('id', a.id).maybeSingle(), 'read asset');
+    const rid = registryId(m.id, m.contentVersion, a.id);
+    const row = check<{ storage_path: string; sha256: string; bytes: number; mime: string; kind: string } | null>(await db.from('assets').select('storage_path, sha256, bytes, mime, kind').eq('id', rid).maybeSingle(), 'read asset');
     if (row) {
       if (row.sha256 !== a.sha256 || Number(row.bytes) !== a.bytes || row.mime !== a.mime || row.kind !== a.kind) {
-        throw new CliError(`asset id ${a.id} already exists with different content; asset ids are immutable, use a new id`);
+        throw new CliError(`asset ${rid} already registered with different content; registered assets are immutable`);
       }
     } else {
       const r = built.rights[a.id]!;
       check(
         await db.from('assets').insert({
-          id: a.id,
+          id: rid,
           storage_path: a.objectPath,
           kind: a.kind,
           mime: a.mime,
@@ -119,7 +123,7 @@ async function stage(db: SupabaseClient, dir: string): Promise<void> {
   check(await db.from('story_versions').upsert(versionRow), 'save draft version');
   const key = { story_id: m.id, content_version: m.contentVersion };
   check(await db.from('story_version_assets').delete().match(key), 'reset asset links');
-  check(await db.from('story_version_assets').insert(built.assets.map((a) => ({ ...key, asset_id: a.id }))), 'link assets');
+  check(await db.from('story_version_assets').insert(built.assets.map((a) => ({ ...key, asset_id: registryId(m.id, m.contentVersion, a.id) }))), 'link assets');
   check(await db.from('story_version_passages').delete().match(key), 'reset passage links');
   check(await db.from('story_version_passages').insert(manifestPassageIds(m).map((p) => ({ ...key, passage_id: p }))), 'link passages');
   console.log(`saved draft ${m.id} v${m.contentVersion}. Next: approve-assets, review, publish.`);

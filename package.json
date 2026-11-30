@@ -8,11 +8,13 @@
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project unit --project api",
+    "test:migration": "vitest run --project migration",
     "test:integration": "vitest run --project db",
     "test:all": "vitest run",
     "db:start": "supabase start -x realtime,studio,mailpit,edge-runtime,logflare,vector,supavisor,imgproxy",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
+    "db:push": "supabase db push --linked",
     "db:types": "tsx scripts/generate-types.ts",
     "contracts:export": "tsx scripts/export-contracts.ts",
     "content:validate": "tsx scripts/validate-content.ts",
@@ -31,6 +33,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "@eslint/js": "10.0.1",
     "@types/express": "5.0.6",
     "@types/node": "24.19.4",
